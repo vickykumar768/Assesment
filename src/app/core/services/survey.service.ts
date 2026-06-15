@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Observable, throwError, tap, catchError, timeout } from 'rxjs';
+import { Observable, throwError, tap, catchError, timeout, map } from 'rxjs';
 import { Survey } from '../../shared/models/survey.model';
 import { SurveyResponse, ApiError } from '../../shared/models/api-response.model';
 import { SurveyStore } from '../store/survey.store';
@@ -15,7 +15,7 @@ export class SurveyService {
 
   getAll(): Observable<Survey[]> {
     this.store.setLoading(true);
-    return this.http.get<Survey[]>(`${this.apiConfig.baseUrl}/surveys`).pipe(
+    return this.http.get<Survey[]>(`${this.apiConfig.baseUrl}/surveys.json`).pipe(
       timeout(this.TIMEOUT),
       tap(surveys => {
         this.store.setSurveys(surveys);
@@ -28,8 +28,15 @@ export class SurveyService {
 
   getById(id: string): Observable<Survey> {
     this.store.setLoading(true);
-    return this.http.get<Survey>(`${this.apiConfig.baseUrl}/surveys/${id}`).pipe(
+    return this.http.get<Survey[]>(`${this.apiConfig.baseUrl}/surveys.json`).pipe(
       timeout(this.TIMEOUT),
+      map((surveys) => {
+        const survey = surveys.find(s => s.id === id);
+        if (!survey) {
+          throw new HttpErrorResponse({ status: 404, statusText: 'Not Found' });
+        }
+        return survey;
+      }),
       tap(survey => {
         this.store.setCurrentSurvey(survey);
         this.store.setLoading(false);
@@ -81,9 +88,10 @@ export class SurveyService {
   getResponses(surveyId: string): Observable<SurveyResponse[]> {
     this.store.setLoading(true);
     return this.http.get<SurveyResponse[]>(
-      `${this.apiConfig.baseUrl}/responses?surveyId=${surveyId}`
+      `${this.apiConfig.baseUrl}/responses.json`
     ).pipe(
       timeout(this.TIMEOUT),
+      map((responses) => responses.filter(r => r.surveyId === surveyId)),
       tap(() => {
         this.store.setLoading(false);
         this.store.setError(null);

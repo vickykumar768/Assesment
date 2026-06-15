@@ -1,0 +1,24 @@
+[
+  {
+    "id": "1",
+    "email": "admin@example.com",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZW1haWwiOiJhZG1pbkBleGFtcGxlLmNvbSIsInJvbGUiOiJhZG1pbiJ9.mock-admin-token",
+    "expiresAt": 9999999999999,
+    "user": {
+      "id": "1",
+      "email": "admin@example.com",
+      "role": "admin"
+    }
+  },
+  {
+    "id": "2",
+    "email": "user@example.com",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwiZW1haWwiOiJ1c2VyQGV4YW1wbGUuY29tIiwicm9sZSI6InVzZXIifQ.mock-user-token",
+    "expiresAt": 9999999999999,
+    "user": {
+      "id": "2",
+      "email": "user@example.com",
+      "role": "user"
+    }
+  }
+]

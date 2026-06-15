@@ -1,0 +1,35 @@
+[
+  {
+    "id": "r1",
+    "surveyId": "1",
+    "respondentId": "2",
+    "answers": [
+      { "questionId": "q1", "value": "Very Satisfied" },
+      { "questionId": "q2", "value": "More integrations" },
+      { "questionId": "q3", "value": ["Dashboard", "Reports"] }
+    ],
+    "submittedAt": "2024-01-16T09:00:00.000Z"
+  },
+  {
+    "id": "r2",
+    "surveyId": "1",
+    "respondentId": "3",
+    "answers": [
+      { "questionId": "q1", "value": "Satisfied" },
+      { "questionId": "q2", "value": "Better docs" },
+      { "questionId": "q3", "value": ["API"] }
+    ],
+    "submittedAt": "2024-01-16T10:00:00.000Z"
+  },
+  {
+    "id": "r3",
+    "surveyId": "1",
+    "respondentId": "4",
+    "answers": [
+      { "questionId": "q1", "value": "Very Satisfied" },
+      { "questionId": "q2", "value": "Nothing" },
+      { "questionId": "q3", "value": ["Dashboard", "API"] }
+    ],
+    "submittedAt": "2024-01-17T08:00:00.000Z"
+  }
+]

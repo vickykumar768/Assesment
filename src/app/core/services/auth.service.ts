@@ -14,15 +14,18 @@ export class AuthService {
   private readonly TOKEN_KEY = 'auth_token';
 
   login(credentials: LoginCredentials): Observable<AuthToken> {
-    // JSON Server doesn't support auth - use GET to look up by email
+    // Fetch static JSON and filter client-side (works on both json-server and static hosting)
     return this.http.get<AuthToken[]>(
-      `${this.apiConfig.baseUrl}/login?email=${encodeURIComponent(credentials.email)}`
+      `${this.apiConfig.baseUrl}/login.json`
     ).pipe(
       map((results) => {
-        if (results.length === 0) {
+        const match = results.find(
+          (r) => r.user.email === credentials.email
+        );
+        if (!match) {
           throw new HttpErrorResponse({ status: 401, statusText: 'Unauthorized' });
         }
-        return results[0];
+        return match;
       }),
       tap((authToken) => {
         sessionStorage.setItem(this.TOKEN_KEY, JSON.stringify(authToken));
