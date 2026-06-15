@@ -5,6 +5,12 @@ A **Dynamic Survey Builder & Analytics Dashboard** application built with Angula
 ---
 
 ## 🚀 Quick Start
+```bash
+
+npm run build
+npm run start
+npm run api
+```
 
 ### Prerequisites
 
