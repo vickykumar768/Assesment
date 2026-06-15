@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "title": "Customer Satisfaction Survey",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "How satisfied are you with our service?",
+        "type": "multiple_choice",
+        "options": [
+          { "id": "o1", "text": "Very Satisfied" },
+          { "id": "o2", "text": "Satisfied" },
+          { "id": "o3", "text": "Neutral" },
+          { "id": "o4", "text": "Dissatisfied" }
+        ]
+      },
+      {
+        "id": "q2",
+        "title": "What could we improve?",
+        "type": "text",
+        "options": []
+      },
+      {
+        "id": "q3",
+        "title": "Which features do you use?",
+        "type": "checkbox",
+        "options": [
+          { "id": "o5", "text": "Dashboard" },
+          { "id": "o6", "text": "Reports" },
+          { "id": "o7", "text": "API" }
+        ]
+      }
+    ],
+    "createdBy": "1",
+    "createdAt": "2024-01-15T10:00:00.000Z",
+    "updatedAt": "2024-01-15T10:00:00.000Z"
+  }
+]
