@@ -1,0 +1,79 @@
+<nav class="responsive-nav" aria-label="Main navigation">
+  <div class="nav-brand">
+    <span class="brand-text">iCOUNTER</span>
+    <span class="brand-divider"></span>
+    <span class="brand-subtitle">Survey Builder</span>
+  </div>
+
+  <ng-container *ngIf="authStore.isAuthenticated()">
+    <button
+      class="hamburger-toggle"
+      type="button"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-controls="nav-menu"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMenu()"
+    >
+      <span class="hamburger-icon" [class.open]="isMenuOpen()">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </span>
+    </button>
+
+    <ul
+      id="nav-menu"
+      class="nav-links"
+      [class.nav-open]="isMenuOpen()"
+      role="menubar"
+    >
+      <li role="none">
+        <a
+          routerLink="/surveys"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          role="menuitem"
+          class="nav-link"
+          (click)="closeMenu()"
+        >
+          Surveys
+        </a>
+      </li>
+
+      <li *ngIf="authStore.userRole() === adminRole" role="none">
+        <a
+          routerLink="/surveys/new"
+          routerLinkActive="active"
+          role="menuitem"
+          class="nav-link"
+          (click)="closeMenu()"
+        >
+          Create Survey
+        </a>
+      </li>
+
+      <li *ngIf="authStore.userRole() === adminRole" role="none">
+        <a
+          routerLink="/dashboard"
+          routerLinkActive="active"
+          role="menuitem"
+          class="nav-link"
+          (click)="closeMenu()"
+        >
+          Dashboard
+        </a>
+      </li>
+
+      <li role="none">
+        <button
+          type="button"
+          class="nav-link logout-btn"
+          role="menuitem"
+          (click)="logout()"
+        >
+          Logout
+        </button>
+      </li>
+    </ul>
+  </ng-container>
+</nav>

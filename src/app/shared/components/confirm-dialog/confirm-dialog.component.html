@@ -1,0 +1,32 @@
+<div
+  class="dialog-overlay"
+  *ngIf="visible"
+  (click)="onOverlayClick($event)"
+  (keydown)="onKeydown($event)"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-labelledby]="'confirm-dialog-title'"
+  [attr.aria-describedby]="'confirm-dialog-message'"
+>
+  <div class="dialog-card" #dialogCard>
+    <h2 id="confirm-dialog-title" class="dialog-title">{{ title }}</h2>
+    <p id="confirm-dialog-message" class="dialog-message">{{ message }}</p>
+    <div class="dialog-actions">
+      <button
+        type="button"
+        class="btn btn-cancel"
+        (click)="onCancel()"
+        #cancelBtn
+      >
+        Cancel
+      </button>
+      <button
+        type="button"
+        class="btn btn-confirm"
+        (click)="onConfirm()"
+      >
+        Confirm
+      </button>
+    </div>
+  </div>
+</div>

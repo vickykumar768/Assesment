@@ -1,0 +1,102 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">Survey Analytics Dashboard</h1>
+    <button type="button" class="btn btn-refresh" (click)="fetchData()" [disabled]="loading()">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <app-loading-spinner *ngIf="loading()" message="Loading analytics..."></app-loading-spinner>
+
+  <app-error-message
+    *ngIf="error()"
+    [message]="error()!"
+    [showRetry]="true"
+    (retry)="fetchData()"
+  ></app-error-message>
+
+  <ng-container *ngIf="!loading() && !error()">
+    <!-- Survey Selector -->
+    <div class="survey-selector" *ngIf="surveys().length > 0">
+      <label for="survey-select">Survey:</label>
+      <select id="survey-select" (change)="onSurveySelected($event)" [value]="selectedSurveyId()">
+        <option *ngFor="let s of surveys()" [value]="s.id">{{ s.title }}</option>
+      </select>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-row" *ngIf="selectedSurvey()">
+      <div class="stat-card">
+        <div class="stat-value">{{ selectedSurvey()!.questions.length }}</div>
+        <div class="stat-label">Questions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ responses().length }}</div>
+        <div class="stat-label">Responses</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ getCompletionRate() }}%</div>
+        <div class="stat-label">Completion Rate</div>
+      </div>
+    </div>
+
+    <!-- Bar Chart -->
+    <div class="chart-section" *ngIf="barChartData().length > 0">
+      <h2 class="section-title">Responses per Question</h2>
+      <div class="chart-card">
+        <app-bar-chart [data]="barChartData()" (barClicked)="onBarClicked($event)"></app-bar-chart>
+      </div>
+    </div>
+
+    <!-- Pie Chart -->
+    <div class="chart-section" *ngIf="questions().length > 0">
+      <h2 class="section-title">Option Distribution</h2>
+      <div class="chart-card">
+        <div class="question-selector">
+          <label for="question-select">Question:</label>
+          <select id="question-select" [value]="selectedQuestionId()" (change)="onQuestionSelected($event)">
+            <option *ngFor="let q of questions()" [value]="q.id">{{ q.title }}</option>
+          </select>
+        </div>
+        <app-pie-chart *ngIf="pieChartData().length > 0" [data]="pieChartData()"></app-pie-chart>
+        <p *ngIf="pieChartData().length === 0 && selectedQuestionId()" class="no-data-message">
+          No option data for this question (text-type questions have no options).
+        </p>
+      </div>
+    </div>
+
+    <!-- Responses Table -->
+    <div class="responses-section" *ngIf="responses().length > 0">
+      <h2 class="section-title">Individual Responses</h2>
+      <div class="table-card">
+        <div class="table-wrapper">
+          <table class="responses-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Respondent</th>
+                <th>Submitted</th>
+                <th *ngFor="let q of questions()">{{ q.title | slice:0:30 }}{{ q.title.length > 30 ? '...' : '' }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let response of responses(); let i = index">
+                <td class="row-number">{{ i + 1 }}</td>
+                <td class="respondent-id">{{ response.respondentId }}</td>
+                <td class="submitted-date">{{ response.submittedAt | date:'short' }}</td>
+                <td *ngFor="let q of questions()">
+                  {{ getAnswerForQuestion(response, q.id) }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p *ngIf="surveys().length === 0" class="no-data-message">No surveys available.</p>
+    <p *ngIf="surveys().length > 0 && responses().length === 0 && !loading()" class="no-data-message">
+      No responses submitted for this survey yet.
+    </p>
+  </ng-container>
+</div>

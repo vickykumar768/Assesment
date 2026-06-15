@@ -1,0 +1,123 @@
+<fieldset class="question-field">
+  <legend class="question-legend">Question {{ index + 1 }}</legend>
+
+  <!-- Question Title -->
+  <div class="form-group">
+    <label [for]="'question-title-' + index">Question Title <span class="required">*</span></label>
+    <input
+      [id]="'question-title-' + index"
+      type="text"
+      class="form-control"
+      [formControl]="titleControl"
+      [attr.aria-describedby]="titleControl.invalid && titleControl.touched ? 'question-title-error-' + index : null"
+      [class.is-invalid]="titleControl.invalid && titleControl.touched"
+    />
+    <div
+      *ngIf="titleControl.invalid && titleControl.touched"
+      [id]="'question-title-error-' + index"
+      class="error-message"
+      role="alert"
+    >
+      <span *ngIf="titleControl.errors && titleControl.errors['textField']">
+        {{ titleControl.errors['textField'].message }}
+      </span>
+      <span *ngIf="titleControl.errors && titleControl.errors['required']">
+        Question title is required
+      </span>
+    </div>
+  </div>
+
+  <!-- Question Type -->
+  <div class="form-group">
+    <label [for]="'question-type-' + index">Question Type <span class="required">*</span></label>
+    <select
+      [id]="'question-type-' + index"
+      class="form-control"
+      [formControl]="typeControl"
+      (change)="onTypeChange()"
+    >
+      <option [value]="QuestionType.Text">Text</option>
+      <option [value]="QuestionType.MultipleChoice">Multiple Choice</option>
+      <option [value]="QuestionType.Checkbox">Checkbox</option>
+    </select>
+  </div>
+
+  <!-- Options (only for MultipleChoice / Checkbox) -->
+  <div *ngIf="showOptions" class="options-section">
+    <h4 class="options-heading">Options</h4>
+
+    <div
+      *ngFor="let option of optionsArray.controls; let i = index"
+      class="option-row"
+    >
+      <div class="form-group option-input-group">
+        <label [for]="'question-' + index + '-option-' + i">
+          Option {{ i + 1 }} <span class="required">*</span>
+        </label>
+        <div class="option-input-wrapper">
+          <input
+            [id]="'question-' + index + '-option-' + i"
+            type="text"
+            class="form-control"
+            [formControl]="getOptionControl(i)"
+            [class.is-invalid]="getOptionControl(i).invalid && getOptionControl(i).touched"
+          />
+          <button
+            *ngIf="optionsArray.length > 1"
+            type="button"
+            class="btn btn-remove-option"
+            (click)="removeOption(i)"
+            [attr.aria-label]="'Remove option ' + (i + 1)"
+          >
+            Remove
+          </button>
+        </div>
+        <div
+          *ngIf="getOptionControl(i).invalid && getOptionControl(i).touched"
+          class="error-message"
+          role="alert"
+        >
+          <span *ngIf="getOptionControl(i).errors as optErrors">
+            <span *ngIf="optErrors['textField']">
+              {{ optErrors['textField'].message }}
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Options-level validation errors -->
+    <div *ngIf="optionsArray.errors" class="error-message" role="alert">
+      <span *ngIf="optionsArray.errors['minOptions']">
+        {{ optionsArray.errors['minOptions'].message }}
+      </span>
+      <span *ngIf="optionsArray.errors['duplicateOptions']">
+        {{ optionsArray.errors['duplicateOptions'].message }}
+      </span>
+    </div>
+
+    <button
+      *ngIf="optionsArray.length < 20"
+      type="button"
+      class="btn btn-add-option"
+      (click)="addOption()"
+    >
+      Add Option
+    </button>
+  </div>
+
+  <!-- Group-level validation errors -->
+  <div *ngIf="questionGroup.errors && questionGroup.errors['titleMatchesOption']" class="error-message" role="alert">
+    {{ questionGroup.errors['titleMatchesOption'].message }}
+  </div>
+
+  <!-- Remove Question Button -->
+  <button
+    type="button"
+    class="btn btn-remove-question"
+    (click)="onRemoveQuestion()"
+    [attr.aria-label]="'Remove question ' + (index + 1)"
+  >
+    Remove Question
+  </button>
+</fieldset>

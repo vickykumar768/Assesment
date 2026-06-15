@@ -1,0 +1,13 @@
+<div class="error-container" role="alert" aria-live="assertive">
+  <div class="error-icon" aria-hidden="true">⚠</div>
+  <p class="error-text">{{ message }}</p>
+  <button
+    *ngIf="showRetry"
+    class="retry-button"
+    type="button"
+    (click)="onRetry()"
+    aria-label="Retry the failed operation"
+  >
+    Retry
+  </button>
+</div>

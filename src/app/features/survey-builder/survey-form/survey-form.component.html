@@ -1,0 +1,92 @@
+<div class="survey-form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Edit Survey' : 'Create Survey' }}</h2>
+    <p class="form-description">
+      {{ isEditMode
+        ? 'Update your survey details and questions below. Changes will be saved when you click Update Survey.'
+        : 'Design your survey by adding a title and questions. You can include multiple-choice, checkbox, or text-based questions with custom options.' }}
+    </p>
+  </div>
+
+  <app-loading-spinner
+    *ngIf="submitting"
+    message="Saving survey..."
+  ></app-loading-spinner>
+
+  <form
+    *ngIf="!submitting"
+    [formGroup]="surveyForm"
+    (ngSubmit)="onSubmit()"
+    novalidate
+  >
+    <!-- Survey Title -->
+    <section class="form-section">
+      <h3 class="section-title">Survey Details</h3>
+      <div class="form-group">
+        <label for="survey-title">Survey Title <span class="required">*</span></label>
+        <input
+          id="survey-title"
+          type="text"
+          class="form-control"
+          formControlName="title"
+          placeholder="Enter a descriptive title for your survey"
+          [class.is-invalid]="titleControl.invalid && titleControl.touched"
+          [attr.aria-describedby]="titleControl.invalid && titleControl.touched ? 'survey-title-error' : null"
+        />
+        <div
+          *ngIf="titleControl.invalid && titleControl.touched"
+          id="survey-title-error"
+          class="error-message"
+          role="alert"
+        >
+          <span *ngIf="titleControl.errors && titleControl.errors['textField']">
+            {{ titleControl.errors['textField'].message }}
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions -->
+    <section class="form-section questions-section">
+      <div class="section-header">
+        <h3 class="section-title">Questions</h3>
+        <span class="question-counter">{{ questionsArray.length }} / 50</span>
+      </div>
+      <p class="section-hint">Add questions to your survey. Each question can be text input, multiple choice, or checkboxes.</p>
+
+      <app-question-field
+        *ngFor="let question of questionsArray.controls; let i = index"
+        [questionGroup]="getQuestionGroup(i)"
+        [index]="i"
+        (removeQuestion)="removeQuestion(i)"
+      ></app-question-field>
+
+      <button
+        *ngIf="questionsArray.length < 50"
+        type="button"
+        class="btn btn-add-question"
+        (click)="addQuestion()"
+      >
+        + Add Question
+      </button>
+    </section>
+
+    <!-- Submit -->
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="btn btn-submit"
+        [disabled]="surveyForm.invalid"
+      >
+        {{ isEditMode ? 'Update Survey' : 'Create Survey' }}
+      </button>
+      <button
+        type="button"
+        class="btn btn-cancel"
+        (click)="onCancel()"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,80 @@
+<div class="survey-list-container">
+  <header class="survey-list-header">
+    <div class="header-content">
+      <h1>Surveys</h1>
+      <p class="header-subtitle">Manage and track all your survey projects in one place</p>
+    </div>
+    <a
+      *ngIf="isAdmin()"
+      routerLink="/surveys/new"
+      class="create-button"
+      aria-label="Create a new survey"
+    >
+      + Create New Survey
+    </a>
+  </header>
+
+  <app-loading-spinner
+    *ngIf="store.loading()"
+    message="Loading surveys..."
+  ></app-loading-spinner>
+
+  <app-error-message
+    *ngIf="store.error() as error"
+    [message]="error.message"
+    [showRetry]="true"
+    (retry)="loadSurveys()"
+  ></app-error-message>
+
+  <div
+    *ngIf="!store.loading() && !store.error()"
+    class="survey-grid"
+    role="list"
+    aria-label="Survey list"
+  >
+    <div
+      *ngIf="store.surveys().length === 0"
+      class="empty-state"
+      role="status"
+    >
+      <div class="empty-state-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+      </div>
+      <h3 class="empty-state-title">No surveys yet</h3>
+      <p class="empty-state-description">
+        Get started by creating your first survey. Build questions, collect responses, and analyze results.
+      </p>
+      <a
+        *ngIf="isAdmin()"
+        routerLink="/surveys/new"
+        class="empty-state-action"
+        aria-label="Create your first survey"
+      >
+        + Create Your First Survey
+      </a>
+    </div>
+
+    <a
+      *ngFor="let survey of store.surveys(); trackBy: trackBySurveyId"
+      [routerLink]="['/surveys', survey.id]"
+      class="survey-card"
+      role="listitem"
+    >
+      <h2 class="survey-title">{{ survey.title | truncate:80 }}</h2>
+      <div class="survey-meta">
+        <span class="question-count">
+          {{ survey.questions.length }} {{ survey.questions.length === 1 ? 'question' : 'questions' }}
+        </span>
+        <time class="created-date" [attr.datetime]="survey.createdAt">
+          Created {{ survey.createdAt | date:'mediumDate' }}
+        </time>
+      </div>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-brand">iCOUNTER</div>
+    <h1 class="login-title">Sign In to iCOUNTER</h1>
+    <p class="login-subtitle">Survey Builder Platform</p>
+
+    <div class="error-banner" *ngIf="authStore.loginError() as error">
+      {{ error }}
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+        />
+        <div class="field-error" *ngIf="showError('email')">
+          <span *ngIf="loginForm.get('email')?.hasError('required')">Email is required</span>
+          <span *ngIf="loginForm.get('email')?.hasError('email') && !loginForm.get('email')?.hasError('required')">
+            Please enter a valid email address
+          </span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+        />
+        <div class="field-error" *ngIf="showError('password')">
+          <span *ngIf="loginForm.get('password')?.hasError('required')">Password is required</span>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="submit-btn"
+        [disabled]="loginForm.invalid || isSubmitting"
+      >
+        {{ isSubmitting ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <p class="version-indicator">v1.0.0</p>
+      <p class="copyright-text">&copy; 2024 iCOUNTER. All rights reserved.</p>
+    </div>
+  </div>
+</div>
