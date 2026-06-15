@@ -1,17 +1,18 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Observable, throwError, tap, catchError, timeout, map } from 'rxjs';
+import { Observable, throwError, tap, catchError, timeout, map, of } from 'rxjs';
 import { Survey } from '../../shared/models/survey.model';
 import { SurveyResponse, ApiError } from '../../shared/models/api-response.model';
 import { SurveyStore } from '../store/survey.store';
 import { API_CONFIG } from './api.config';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class SurveyService {
   private readonly http = inject(HttpClient);
   private readonly store = inject(SurveyStore);
   private readonly apiConfig = inject(API_CONFIG);
-  private readonly TIMEOUT = 10000; // 10 seconds
+  private readonly TIMEOUT = 10000;
 
   getAll(): Observable<Survey[]> {
     this.store.setLoading(true);
@@ -48,6 +49,19 @@ export class SurveyService {
 
   create(survey: Omit<Survey, 'id'>): Observable<Survey> {
     this.store.setLoading(true);
+
+    if (environment.production) {
+      // Static hosting: simulate create in-memory only
+      const created: Survey = {
+        ...survey,
+        id: Date.now().toString()
+      } as Survey;
+      this.store.addSurvey(created);
+      this.store.setLoading(false);
+      this.store.setError(null);
+      return of(created);
+    }
+
     return this.http.post<Survey>(`${this.apiConfig.baseUrl}/surveys`, survey).pipe(
       timeout(this.TIMEOUT),
       tap(created => {
@@ -61,6 +75,15 @@ export class SurveyService {
 
   update(survey: Survey): Observable<Survey> {
     this.store.setLoading(true);
+
+    if (environment.production) {
+      // Static hosting: simulate update in-memory only
+      this.store.updateSurvey(survey);
+      this.store.setLoading(false);
+      this.store.setError(null);
+      return of(survey);
+    }
+
     return this.http.put<Survey>(`${this.apiConfig.baseUrl}/surveys/${survey.id}`, survey).pipe(
       timeout(this.TIMEOUT),
       tap(updated => {
@@ -74,6 +97,15 @@ export class SurveyService {
 
   delete(id: string): Observable<void> {
     this.store.setLoading(true);
+
+    if (environment.production) {
+      // Static hosting: simulate delete in-memory only
+      this.store.removeSurvey(id);
+      this.store.setLoading(false);
+      this.store.setError(null);
+      return of(void 0);
+    }
+
     return this.http.delete<void>(`${this.apiConfig.baseUrl}/surveys/${id}`).pipe(
       timeout(this.TIMEOUT),
       tap(() => {
@@ -101,6 +133,15 @@ export class SurveyService {
   }
 
   submitResponse(response: Omit<SurveyResponse, 'id'>): Observable<SurveyResponse> {
+    if (environment.production) {
+      // Static hosting: simulate submit in-memory only
+      const created: SurveyResponse = {
+        ...response,
+        id: Date.now().toString()
+      } as SurveyResponse;
+      return of(created);
+    }
+
     return this.http.post<SurveyResponse>(
       `${this.apiConfig.baseUrl}/responses`,
       response
