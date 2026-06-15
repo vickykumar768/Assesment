@@ -4,6 +4,7 @@ import { Observable, tap, catchError, throwError, map } from 'rxjs';
 import { AuthToken, LoginCredentials } from '../../shared/models/user.model';
 import { AuthStore } from '../store/auth.store';
 import { API_CONFIG } from './api.config';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -14,14 +15,14 @@ export class AuthService {
   private readonly TOKEN_KEY = 'auth_token';
 
   login(credentials: LoginCredentials): Observable<AuthToken> {
-    // Fetch static JSON and filter client-side (works on both json-server and static hosting)
+    const suffix = environment.staticJson ? '.json' : '';
     return this.http.get<AuthToken[]>(
-      `${this.apiConfig.baseUrl}/login.json`
+      `${this.apiConfig.baseUrl}/login${suffix}`
     ).pipe(
       map((results) => {
-        const match = results.find(
-          (r) => r.user.email === credentials.email
-        );
+        const match = environment.staticJson
+          ? results.find((r) => r.user.email === credentials.email)
+          : results.find((r) => r.user.email === credentials.email);
         if (!match) {
           throw new HttpErrorResponse({ status: 401, statusText: 'Unauthorized' });
         }

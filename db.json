@@ -94,6 +94,27 @@
       "createdBy": "1",
       "createdAt": "2024-01-15T10:00:00.000Z",
       "updatedAt": "2024-01-15T10:00:00.000Z"
+    },
+    {
+      "title": "Employee",
+      "questions": [
+        {
+          "id": "e7b2e30b-885b-438d-9650-2c632a3b95a7",
+          "title": "Name",
+          "type": "text",
+          "options": []
+        },
+        {
+          "id": "6b303bd7-3c89-423b-b643-cba9fd509d03",
+          "title": "Company Name",
+          "type": "text",
+          "options": []
+        }
+      ],
+      "createdBy": "1",
+      "createdAt": "2026-06-15T17:23:20.568Z",
+      "updatedAt": "2026-06-15T17:23:20.568Z",
+      "id": "76F7k_6"
     }
   ],
   "responses": [
@@ -206,6 +227,38 @@
       ],
       "submittedAt": "2026-06-12T17:13:20.254Z",
       "id": "3kVsijg"
+    },
+    {
+      "surveyId": "76F7k_6",
+      "respondentId": "2",
+      "answers": [
+        {
+          "questionId": "e7b2e30b-885b-438d-9650-2c632a3b95a7",
+          "value": "vicky"
+        },
+        {
+          "questionId": "6b303bd7-3c89-423b-b643-cba9fd509d03",
+          "value": "examroom.ai"
+        }
+      ],
+      "submittedAt": "2026-06-15T17:23:40.797Z",
+      "id": "IRZZEgT"
+    },
+    {
+      "surveyId": "76F7k_6",
+      "respondentId": "2",
+      "answers": [
+        {
+          "questionId": "e7b2e30b-885b-438d-9650-2c632a3b95a7",
+          "value": "vicky"
+        },
+        {
+          "questionId": "6b303bd7-3c89-423b-b643-cba9fd509d03",
+          "value": "examroom"
+        }
+      ],
+      "submittedAt": "2026-06-15T17:24:21.497Z",
+      "id": "qHR2ZX2"
     }
   ]
 }

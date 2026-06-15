@@ -16,7 +16,8 @@ export class SurveyService {
 
   getAll(): Observable<Survey[]> {
     this.store.setLoading(true);
-    return this.http.get<Survey[]>(`${this.apiConfig.baseUrl}/surveys.json`).pipe(
+    const suffix = environment.staticJson ? '.json' : '';
+    return this.http.get<Survey[]>(`${this.apiConfig.baseUrl}/surveys${suffix}`).pipe(
       timeout(this.TIMEOUT),
       tap(surveys => {
         this.store.setSurveys(surveys);
@@ -29,7 +30,8 @@ export class SurveyService {
 
   getById(id: string): Observable<Survey> {
     this.store.setLoading(true);
-    return this.http.get<Survey[]>(`${this.apiConfig.baseUrl}/surveys.json`).pipe(
+    const suffix = environment.staticJson ? '.json' : '';
+    return this.http.get<Survey[]>(`${this.apiConfig.baseUrl}/surveys${suffix}`).pipe(
       timeout(this.TIMEOUT),
       map((surveys) => {
         const survey = surveys.find(s => s.id === id);
@@ -119,11 +121,16 @@ export class SurveyService {
 
   getResponses(surveyId: string): Observable<SurveyResponse[]> {
     this.store.setLoading(true);
-    return this.http.get<SurveyResponse[]>(
-      `${this.apiConfig.baseUrl}/responses.json`
-    ).pipe(
+    const suffix = environment.staticJson ? '.json' : '';
+    const url = environment.staticJson
+      ? `${this.apiConfig.baseUrl}/responses${suffix}`
+      : `${this.apiConfig.baseUrl}/responses?surveyId=${surveyId}`;
+    return this.http.get<SurveyResponse[]>(url).pipe(
       timeout(this.TIMEOUT),
-      map((responses) => responses.filter(r => r.surveyId === surveyId)),
+      map((responses) => environment.staticJson
+        ? responses.filter(r => r.surveyId === surveyId)
+        : responses
+      ),
       tap(() => {
         this.store.setLoading(false);
         this.store.setError(null);
